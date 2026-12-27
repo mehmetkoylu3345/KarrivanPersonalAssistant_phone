@@ -31,7 +31,10 @@ class SendActivity : Activity() {
                     break
                 } catch (e: Exception) {}
             }
-            try { startActivity(i) } catch (e: Exception) {}
+            try { startActivity(i) } catch (e: Exception) {
+                done.remove(id)
+                android.widget.Toast.makeText(this, "WhatsApp açılamadı, mesaj gönderilmedi: $t", android.widget.Toast.LENGTH_LONG).show()
+            }
         }
         finish()
     }

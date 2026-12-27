@@ -61,10 +61,15 @@ class FindService : Service() {
                                 val raw = java.util.Base64.getDecoder().decode(o.getString("message"))
                                 val c = Cipher.getInstance("AES/GCM/NoPadding")
                                 c.init(Cipher.DECRYPT_MODE, SecretKeySpec(sha("findkey$code"), "AES"), GCMParameterSpec(128, raw, 0, 12))
-                                val t = String(c.doFinal(raw, 12, raw.size - 12)).toLong()
+                                val plain = String(c.doFinal(raw, 12, raw.size - 12))
+                                val call = if (plain.startsWith("{")) JSONObject(plain) else null
+                                val t = call?.getLong("t") ?: plain.toLong()
                                 if (t > last && Math.abs(System.currentTimeMillis() / 1000 - t) < 120) {
                                     last = t
-                                    handler.post { alarm() }
+                                    handler.post {
+                                        if (call != null) CallTask.ring(this, call.getString("type"), call.getString("text"))
+                                        else if (getSharedPreferences("jarvis", MODE_PRIVATE).getBoolean("find_phone", false)) alarm()
+                                    }
                                 }
                             } catch (e: Exception) {
                             }
@@ -105,7 +110,8 @@ class FindService : Service() {
 
     companion object {
         fun sync(c: Context) {
-            val on = c.getSharedPreferences("jarvis", Context.MODE_PRIVATE).getBoolean("find_phone", false)
+            val p = c.getSharedPreferences("jarvis", Context.MODE_PRIVATE)
+            val on = p.getBoolean("find_phone", false) || p.getBoolean("calls_on", false)
             val i = Intent(c, FindService::class.java)
             try {
                 if (!on) c.stopService(i)

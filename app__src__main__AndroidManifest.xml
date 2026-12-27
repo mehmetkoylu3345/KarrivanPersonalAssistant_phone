@@ -139,5 +139,11 @@
         <service android:name=".FindService" android:exported="false" android:foregroundServiceType="specialUse">
             <property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE" android:value="find my phone"/>
         </service>
+        <activity android:name=".CallActivity" android:exported="false" android:excludeFromRecents="true"/>
+        <receiver android:name=".CallReceiver" android:exported="false"/>
+        <service android:name=".KarrivanConnectionService" android:exported="true"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter><action android:name="android.telecom.ConnectionService"/></intent-filter>
+        </service>
     </application>
 </manifest>

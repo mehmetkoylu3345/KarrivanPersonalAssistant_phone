@@ -2847,6 +2847,18 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                     android.widget.Toast.makeText(this, "Kaydedildi", android.widget.Toast.LENGTH_SHORT).show()
                 }.show()
         }
+        swRow(s7, "📞", "Karrivan beni arasın", "arama ara beni görev onay zamanla",
+            { "Zamanlanmış görevlerde arama ekranı açıp onay ister" },
+            { prefs.getBoolean("calls_on", false) }) { prefs.edit().putBoolean("calls_on", it).apply(); if (!it) CallTask.clear(this); FindService.sync(this) }
+        navRow(s7, "☎️", "Telefon arama ekranı", "arama hesabı karrivan çağrı etkinleştir",
+            { "Dokun, açılan listede Karrivan'ı etkinleştir" }) {
+            try {
+                KarrivanCalls.register(this)
+                startActivity(Intent(android.telecom.TelecomManager.ACTION_CHANGE_PHONE_ACCOUNTS))
+            } catch (e: Exception) {
+                android.widget.Toast.makeText(this, "Bu telefonda açılamadı; uygulama ekranı kullanılacak.", android.widget.Toast.LENGTH_LONG).show()
+            }
+        }
         navRow(s7, "📜", "İşlem günlüğü", "işlem günlük geçmiş ne yaptı kayıt",
             { "Son yapılan işlemler · dokun, gör" }) {
             android.app.AlertDialog.Builder(this)
@@ -5223,6 +5235,37 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
             log("Sen", q)
             setHandsFree(false)
             log("Karrivan", "🎧 Eller serbest mod kapandı.")
+            return
+        }
+        val task = if (forced == null && !textOnly && prefs.getBoolean("calls_on", false)) CallTask.parse(q) else null
+        if (task != null) {
+            val (h, m, job) = task
+            val kind = CallTask.type(job)
+            log("Sen", q)
+            log("Karrivan", "Hazırlıyorum…")
+            val key = apiKey()
+            Thread {
+                var text = job
+                try {
+                    val body = JSONObject().put("model", "llama-3.3-70b-versatile").put("messages", org.json.JSONArray()
+                        .put(JSONObject().put("role", "system").put("content", "İstenen metni Türkçe ve kısa yaz. E-postaysa ilk satır 'Konu: ...' olsun. Bilmediğini uydurma. Yalnızca metni yaz."))
+                        .put(JSONObject().put("role", "user").put("content", job)))
+                    val c = java.net.URL("https://api.groq.com/openai/v1/chat/completions").openConnection() as java.net.HttpURLConnection
+                    c.requestMethod = "POST"
+                    c.doOutput = true
+                    c.setRequestProperty("Authorization", "Bearer $key")
+                    c.setRequestProperty("Content-Type", "application/json")
+                    c.outputStream.use { it.write(body.toString().toByteArray()) }
+                    text = JSONObject(c.inputStream.bufferedReader().readText()).getJSONArray("choices")
+                        .getJSONObject(0).getJSONObject("message").getString("content").trim()
+                } catch (e: Exception) {
+                    CrashLog.record(this, "arama görevi taslağı", e, false)
+                }
+                runOnUiThread {
+                    val at = CallTask.add(this, h, m, kind, text)
+                    log("Karrivan", "📞 Saat $at'te arayacağım:\n$text")
+                }
+            }.start()
             return
         }
         if (forced == null && !textOnly && FocusPark.handle(this, q) { log("Karrivan", it) }) {

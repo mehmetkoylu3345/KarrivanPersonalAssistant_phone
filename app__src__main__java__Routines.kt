@@ -127,6 +127,7 @@ class BootReceiver : BroadcastReceiver() {
             Scheduled.rescheduleAll(c)
             BatteryAlert.ensure(c)
             FindService.sync(c)
+            CallTask.rescheduleAll(c)
             PrayerAlerts.refreshAsync(c)
         }
     }

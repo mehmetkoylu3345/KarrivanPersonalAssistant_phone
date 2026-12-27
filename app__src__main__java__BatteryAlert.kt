@@ -104,6 +104,9 @@ object BatteryAlert {
                     ttsReady = true
                     for (x in pending) tts?.speak(x, TextToSpeech.QUEUE_ADD, null, "batt")
                     pending.clear()
+                } else {
+                    tts?.shutdown()
+                    tts = null
                 }
             }
         }
