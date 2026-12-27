@@ -378,13 +378,13 @@ object PcRemote {
         }
         add("📥  Bilgisayardan dosya al") { pullFile(act) }
         add("🎬  OBS kumandası") {
-            val items = arrayOf("durum", "kayıt başlat", "kayıt durdur", "mikrofon", "sahneler", "sahne seç…")
+            val items = arrayOf("durum", "kayıt başlat", "kayıt durdur", "mikrofon", "sahneler", "mola", "döndüm", "işaretle", "klip al", "sahne seç…")
             fun run(text: String) = Thread {
                 val r = send(act, "obs", JSONObject().put("text", text))
                 act.runOnUiThread { log("Karrivan", (if (r.ok) "🎬 " else "⚠️ ") + r.text) }
             }.start()
             android.app.AlertDialog.Builder(act).setTitle("OBS").setItems(items) { _, i ->
-                if (i < 5) run(items[i]) else {
+                if (i < items.size - 1) run(items[i]) else {
                     val input = android.widget.EditText(act)
                     android.app.AlertDialog.Builder(act).setTitle("Sahne adı").setView(input)
                         .setPositiveButton("Geç") { _, _ ->
