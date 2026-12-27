@@ -53,6 +53,13 @@ object FocusPark {
                     else act.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT)
                         .addCategory(Intent.CATEGORY_OPENABLE).setType("image/*"), RECEIPT)
                 }
+                t == "oturum özeti" -> {
+                    val today = java.text.SimpleDateFormat("dd.MM", java.util.Locale("tr")).format(java.util.Date())
+                    val lines = ActivityLog.get(act).split("\n").filter { it.startsWith(today) }
+                    say(if (lines.isEmpty()) "Bugün kayıtlı işlem yok."
+                        else "📊 Bugün ${lines.size} işlem. İlki ${lines.last().substring(6, 11)}, sonuncusu ${lines.first().substring(6, 11)}.\n" +
+                            lines.take(8).joinToString("\n"))
+                }
                 else -> return false
             }
         } catch (e: Exception) {
