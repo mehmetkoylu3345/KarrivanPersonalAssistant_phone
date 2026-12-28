@@ -38,6 +38,7 @@ class JarvisService : AccessibilityService() {
         }
 
         fun isOn(): Boolean = inst != null
+        fun current(): JarvisService? = inst
 
         fun arm() {
             armedUntil = System.currentTimeMillis() + 25000

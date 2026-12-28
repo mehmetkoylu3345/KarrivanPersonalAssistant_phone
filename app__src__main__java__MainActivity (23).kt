@@ -5040,6 +5040,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         addChip("💡 Komutlar", null) { showExamples() }
         addChip("📷 Fotoğraf / PDF", null) { startActivity(Intent(this, DocActivity::class.java)) }
         addChip("✉️ SMS / Düzgün yaz", null) { startActivity(Intent(this, SmsActivity::class.java)) }
+        addChip("🤖 Görev yaptır", null) { startActivity(Intent(this, AgentActivity::class.java)) }
         if (opt("opt_notif")) addChip("🔔 Bildirimler", null) { quickTool("Bildirimlerimi özetle", "notif_summary", "") }
         if (opt("opt_clip")) addChip("📋 Pano", null) { quickTool("Panodakini özetle", "clip_read", "") }
         if (opt("opt_expense")) addChip("💸 Harcama", null) { showExpenseDialog() }
