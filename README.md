@@ -20,11 +20,24 @@ Gereksinim: Android 8.0 veya üzeri, 64 bit (arm64) telefon.
 - **Fotoğraf ve PDF:** çekilen ya da paylaşılan fotoğraf, ekran görüntüsü ve PDF hakkında soru sorma (PDF'in ilk 9 sayfası)
 - **Yazı:** çeviri modu, özetleme, dağınık konuşmayı düzgün mesaja çevirme
 - **Widget:** istediğin soruyu cevaplayan "tarifle kutu"
+- **Çok adımlı görev:** uygulamalarda adım adım iş yapma; her adımı sen onaylarsın
 - **Kişisel:** hafıza, listeler, sohbet geçmişi, yedekleme, uygulama kilidi
 - **PC bağlantısı:** bilgisayarı uzaktan yönetme, dosya ve pano paylaşımı
 - **İsteğe bağlı:** namaz vakitleri, harcama defteri, günlük, bildirim özeti, Home Assistant
 
 Uygulamadaki **💡 Komutlar** düğmesi örnek cümleleri gösterir.
+
+## Fotoğraf, SMS ve görev ekranları
+
+| Düğme | Ne yapar |
+|---|---|
+| **📷 Fotoğraf / PDF** | Fotoğraf çek ya da dosya seç, sorunu yaz. Başka uygulamadan **Paylaş → Karrivan: fotoğraf / PDF** de olur |
+| **✉️ SMS / Düzgün yaz** | Son 15 SMS'i gösterir ve özetler; 🎙️ ile söylediğini düzgün mesaja çevirir. Gönderme SMS uygulamasında onaylanır |
+| **🤖 Görev yaptır** | Görevi yaz. Her adım altta görünür; **✅ Onayla** demeden dokunmaz, **✖ Kapat** ile durur |
+
+**Tarifle kutu widget'ı:** Ana ekrana uzun bas → Widget'lar → **Karrivan: tarifle kutu**, ne göstermesini istediğini yaz. Yaklaşık 6 saatte bir yenilenmeyi dener; dokunarak da yenilenir.
+
+"Görev yaptır" için erişilebilirlik ayarında Karrivan açık olmalı. Banka, ayar ve SMS ekranlarında ve şifre alanı görünce durur; her uygulamayı tanıyamayabilir.
 
 ## İzinler
 
@@ -36,6 +49,7 @@ SMS izni açılamıyorsa: **Uygulama bilgisi → ⋮ → Kısıtlanmış ayarlar
 
 - Sorular, seçtiğin fotoğraf ve PDF sayfaları ve özetletmek istediğin metinler, ayarladığın yapay zeka servisine gönderilir.
 - SMS özetinde uzun sayılar gizlenir ve göndermeden önce onay istenir.
+- "Görev yaptır" sırasında ekrandaki yazılar (açık sohbetler dahil) yapay zeka servisine gönderilir; uzun sayılar gizlenir.
 - API anahtarını depoya yazma.
 
 ## Derleme (yalnızca telefondan)
