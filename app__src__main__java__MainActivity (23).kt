@@ -5038,6 +5038,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
             addChip("⭐ " + sc.first, { shortcutMenu(i) }) { runShortcut(sc.second) }
         }
         addChip("💡 Komutlar", null) { showExamples() }
+        addChip("📷 Fotoğraf / PDF", null) { startActivity(Intent(this, DocActivity::class.java)) }
         if (opt("opt_notif")) addChip("🔔 Bildirimler", null) { quickTool("Bildirimlerimi özetle", "notif_summary", "") }
         if (opt("opt_clip")) addChip("📋 Pano", null) { quickTool("Panodakini özetle", "clip_read", "") }
         if (opt("opt_expense")) addChip("💸 Harcama", null) { showExpenseDialog() }

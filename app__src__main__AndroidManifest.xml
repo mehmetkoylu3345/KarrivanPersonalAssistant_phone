@@ -70,6 +70,19 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts"/>
         </activity>
+        <activity
+            android:name=".DocActivity"
+            android:exported="true"
+            android:label="Karrivan: fotoğraf / PDF"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|uiMode"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="image/*"/>
+                <data android:mimeType="application/pdf"/>
+            </intent-filter>
+        </activity>
         <receiver android:name=".AlarmReceiver" android:exported="false"/>
         <service
             android:name=".MemTileService"
