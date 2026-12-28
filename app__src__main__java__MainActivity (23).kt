@@ -75,7 +75,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         const val DEF_URL = "https://api.groq.com/openai/v1"
         const val DEF_MODEL = "openai/gpt-oss-120b"
         const val DEF_BACKUP = "openai/gpt-oss-20b"
-        const val UPDATE_REPO = "mehmetkoylu3345/jarvisTel"
+        const val UPDATE_REPO = "mehmetkoylu3345/KarrivanPersonalAssistant_phone"
     }
 
     private var cBg1 = Color.parseColor("#0A0F1F")
@@ -5039,6 +5039,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         }
         addChip("💡 Komutlar", null) { showExamples() }
         addChip("📷 Fotoğraf / PDF", null) { startActivity(Intent(this, DocActivity::class.java)) }
+        addChip("✉️ SMS / Düzgün yaz", null) { startActivity(Intent(this, SmsActivity::class.java)) }
         if (opt("opt_notif")) addChip("🔔 Bildirimler", null) { quickTool("Bildirimlerimi özetle", "notif_summary", "") }
         if (opt("opt_clip")) addChip("📋 Pano", null) { quickTool("Panodakini özetle", "clip_read", "") }
         if (opt("opt_expense")) addChip("💸 Harcama", null) { showExpenseDialog() }

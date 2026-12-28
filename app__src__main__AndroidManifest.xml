@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.READ_SMS"/>
     <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <uses-permission android:name="android.permission.READ_CONTACTS"/>
     <uses-permission android:name="android.permission.CALL_PHONE"/>
@@ -83,6 +84,10 @@
                 <data android:mimeType="application/pdf"/>
             </intent-filter>
         </activity>
+        <activity
+            android:name=".SmsActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"/>
         <receiver android:name=".AlarmReceiver" android:exported="false"/>
         <service
             android:name=".MemTileService"
