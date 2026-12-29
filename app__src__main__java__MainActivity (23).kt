@@ -2487,6 +2487,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 if (ok) any = true
             }
             s.wrap.visibility = if (any) View.VISIBLE else View.GONE
+            s.card.visibility = if (q.isEmpty()) View.GONE else View.VISIBLE
         }
     }
 
@@ -2564,15 +2565,21 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             lp.topMargin = dp(16)
             wrap.layoutParams = lp
             val h = TextView(this)
-            h.text = title
-            h.textSize = 12.5f
+            h.text = "$title   ▸"
+            h.textSize = 14f
             h.letterSpacing = 0.04f
             h.typeface = Typeface.DEFAULT_BOLD
             h.setTextColor(cMut)
-            h.setPadding(dp(6), 0, 0, dp(6))
+            h.setPadding(dp(6), dp(8), dp(6), dp(8))
             val card = LinearLayout(this)
             card.orientation = LinearLayout.VERTICAL
             card.background = pillBg(cCard, cStroke, 16)
+            card.visibility = View.GONE
+            h.setOnClickListener {
+                val open = card.visibility != View.VISIBLE
+                card.visibility = if (open) View.VISIBLE else View.GONE
+                h.text = title + if (open) "   ▾" else "   ▸"
+            }
             wrap.addView(h)
             wrap.addView(card)
             content.addView(wrap)
@@ -2718,6 +2725,13 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             pb.max = hc.size
             pb.progress = ok
         }
+
+        // ---- araçlar
+        val s0 = section("🧰  ARAÇLAR")
+        navRow(s0, "📷", "Fotoğraf / PDF", "foto resim pdf ekran görüntüsü", { "Fotoğraf ya da belge hakkında sor" }) { startActivity(Intent(this, DocActivity::class.java)) }
+        navRow(s0, "✉️", "SMS / Düzgün yaz", "sms mesaj yazı düzelt", { "SMS oku, mesajını düzelt" }) { startActivity(Intent(this, SmsActivity::class.java)) }
+        navRow(s0, "🤖", "Görev yaptır", "görev ajan adım otomatik", { "Her adımı sen onaylarsın" }) { startActivity(Intent(this, AgentActivity::class.java)) }
+        navRow(s0, "🔒", "Gizlilik", "gizlilik maskele günlük bulut", { if (Privacy.isOn(this)) "Gizlilik modu AÇIK" else "Gizlilik modu kapalı" }) { startActivity(Intent(this, PrivacyActivity::class.java)) }
 
         // ---- ses ve uyandırma
         val s1 = section("🎙️  SES VE UYANDIRMA")
@@ -5039,10 +5053,12 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
             addChip("⭐ " + sc.first, { shortcutMenu(i) }) { runShortcut(sc.second) }
         }
         addChip("💡 Komutlar", null) { showExamples() }
-        addChip("📷 Fotoğraf / PDF", null) { startActivity(Intent(this, DocActivity::class.java)) }
-        addChip("✉️ SMS / Düzgün yaz", null) { startActivity(Intent(this, SmsActivity::class.java)) }
-        addChip("🤖 Görev yaptır", null) { startActivity(Intent(this, AgentActivity::class.java)) }
-        addChip("🔒 Gizlilik", null) { startActivity(Intent(this, PrivacyActivity::class.java)) }
+        addChip("🧰 Araçlar", null) {
+            val names = arrayOf("📷 Fotoğraf / PDF", "✉️ SMS / Düzgün yaz", "🤖 Görev yaptır", "🔒 Gizlilik")
+            val screens = arrayOf(DocActivity::class.java, SmsActivity::class.java, AgentActivity::class.java, PrivacyActivity::class.java)
+            android.app.AlertDialog.Builder(this).setTitle("Araçlar")
+                .setItems(names) { _, i -> startActivity(Intent(this, screens[i])) }.show()
+        }
         if (opt("opt_notif")) addChip("🔔 Bildirimler", null) { quickTool("Bildirimlerimi özetle", "notif_summary", "") }
         if (opt("opt_clip")) addChip("📋 Pano", null) { quickTool("Panodakini özetle", "clip_read", "") }
         if (opt("opt_expense")) addChip("💸 Harcama", null) { showExpenseDialog() }

@@ -29,6 +29,8 @@ Uygulamadaki **💡 Komutlar** düğmesi örnek cümleleri gösterir.
 
 ## Fotoğraf, SMS ve görev ekranları
 
+Bu ekranlar ana ekranda **🧰 Araçlar** düğmesinin altında ve **⚙ → 🧰 Araçlar** bölümünde. Ayar bölümleri kapalı gelir; başlığa dokununca açılır, arama kutusu eşleşen satırları kendiliğinden gösterir.
+
 | Düğme | Ne yapar |
 |---|---|
 | **📷 Fotoğraf / PDF** | Fotoğraf çek ya da dosya seç, sorunu yaz. Başka uygulamadan **Paylaş → Karrivan: fotoğraf / PDF** de olur |
@@ -39,7 +41,7 @@ Uygulamadaki **💡 Komutlar** düğmesi örnek cümleleri gösterir.
 
 "Görev yaptır" için erişilebilirlik ayarında Karrivan açık olmalı. Banka, ayar ve SMS ekranlarında ve şifre alanı görünce durur; her uygulamayı tanıyamayabilir.
 
-## Gizlilik ekranı (**🔒 Gizlilik**)
+## Gizlilik ekranı (**🧰 Araçlar → 🔒 Gizlilik**)
 
 - **Gizlilik modu:** yapay zeka servisine hiçbir istek gönderilmez. Ev ağındaki yerel sunucu kullanıyorsan o çalışmaya devam eder.
 - **Maskeleme:** e-posta, IBAN, kart, cep telefonu ve 11 haneli kimlik numarası gönderilmeden gizlenir. Sohbette numara ya da adres yazarak komut veriyorsan maskelemeyi kapatman gerekebilir.
