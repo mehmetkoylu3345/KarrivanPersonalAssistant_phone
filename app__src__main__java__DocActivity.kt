@@ -249,7 +249,8 @@ class DocActivity : Activity() {
             c.setRequestProperty("Authorization", "Bearer $key")
             c.setRequestProperty("User-Agent", "MEMAssistant/1.0")
             val body = JSONObject().put("model", model).put("messages", msgs).put("temperature", 0.3)
-            c.outputStream.use { it.write(body.toString().toByteArray()) }
+            val safe = Privacy.guard(this, "$base/chat/completions", body.toString())
+            c.outputStream.use { it.write(safe.toByteArray()) }
             val code = c.responseCode
             val txt = (if (code in 200..299) c.inputStream else c.errorStream)
                 ?.bufferedReader()?.use { it.readText() } ?: ""

@@ -102,6 +102,7 @@
             </intent-filter>
         </activity>
         <activity android:name=".AgentActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".PrivacyActivity" android:exported="false"/>
         <receiver android:name=".AlarmReceiver" android:exported="false"/>
         <service
             android:name=".MemTileService"

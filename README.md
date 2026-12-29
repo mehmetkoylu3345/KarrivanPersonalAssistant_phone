@@ -39,6 +39,14 @@ Uygulamadaki **💡 Komutlar** düğmesi örnek cümleleri gösterir.
 
 "Görev yaptır" için erişilebilirlik ayarında Karrivan açık olmalı. Banka, ayar ve SMS ekranlarında ve şifre alanı görünce durur; her uygulamayı tanıyamayabilir.
 
+## Gizlilik ekranı (**🔒 Gizlilik**)
+
+- **Gizlilik modu:** yapay zeka servisine hiçbir istek gönderilmez. Ev ağındaki yerel sunucu kullanıyorsan o çalışmaya devam eder.
+- **Maskeleme:** e-posta, IBAN, kart, cep telefonu ve 11 haneli kimlik numarası gönderilmeden gizlenir. Sohbette numara ya da adres yazarak komut veriyorsan maskelemeyi kapatman gerekebilir.
+- **Gönderim günlüğü:** neyin, ne zaman, nereye gittiği (içerik kaydedilmez).
+
+Sesli tanıma ve resimlerin içeriği bu korumanın dışındadır.
+
 ## İzinler
 
 Mikrofon, rehber, arama, takvim, konum, SMS okuma ve bildirim gibi izinler yalnızca ilgili özellikler için kullanılır. Bazı özellikler erişilebilirlik ya da bildirim erişimi de ister.

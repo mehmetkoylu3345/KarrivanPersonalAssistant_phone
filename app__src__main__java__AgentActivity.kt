@@ -201,6 +201,7 @@ class ScreenAgent(private val svc: AccessibilityService, private val key: String
         val msgs = JSONArray()
             .put(JSONObject().put("role", "system").put("content", system))
             .put(JSONObject().put("role", "user").put("content", user))
+        val safe = Privacy.guard(svc, "$base/chat/completions", JSONObject().put("model", model).put("messages", msgs).put("temperature", 0.1).toString())
         val c = URL("$base/chat/completions").openConnection() as HttpURLConnection
         c.requestMethod = "POST"
         c.connectTimeout = 15000
@@ -209,7 +210,7 @@ class ScreenAgent(private val svc: AccessibilityService, private val key: String
         c.setRequestProperty("Content-Type", "application/json")
         c.setRequestProperty("Authorization", "Bearer $key")
         c.setRequestProperty("User-Agent", "MEMAssistant/1.0")
-        c.outputStream.use { it.write(JSONObject().put("model", model).put("messages", msgs).put("temperature", 0.1).toString().toByteArray()) }
+        c.outputStream.use { it.write(safe.toByteArray()) }
         val code = c.responseCode
         if (code !in 200..299) throw Exception("Yapay zeka servisi HTTP $code döndürdü.")
         val t = JSONObject(c.inputStream.bufferedReader().use { it.readText() }).getJSONArray("choices")

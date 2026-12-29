@@ -4396,6 +4396,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
             .put("model", model)
             .put("messages", msgs)
             .put("temperature", 0.3)
+        val safe = Privacy.guard(this, "$base/chat/completions", body.toString())
         val conn = URL("$base/chat/completions").openConnection() as HttpURLConnection
         conn.requestMethod = "POST"
         conn.setRequestProperty("Content-Type", "application/json")
@@ -4404,7 +4405,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         conn.connectTimeout = 15000
         conn.readTimeout = 40000
         conn.doOutput = true
-        conn.outputStream.use { it.write(body.toString().toByteArray()) }
+        conn.outputStream.use { it.write(safe.toByteArray()) }
         val code = conn.responseCode
         trackUsage(conn, code)
         val stream = if (code in 200..299) conn.inputStream else conn.errorStream
@@ -5041,6 +5042,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         addChip("📷 Fotoğraf / PDF", null) { startActivity(Intent(this, DocActivity::class.java)) }
         addChip("✉️ SMS / Düzgün yaz", null) { startActivity(Intent(this, SmsActivity::class.java)) }
         addChip("🤖 Görev yaptır", null) { startActivity(Intent(this, AgentActivity::class.java)) }
+        addChip("🔒 Gizlilik", null) { startActivity(Intent(this, PrivacyActivity::class.java)) }
         if (opt("opt_notif")) addChip("🔔 Bildirimler", null) { quickTool("Bildirimlerimi özetle", "notif_summary", "") }
         if (opt("opt_clip")) addChip("📋 Pano", null) { quickTool("Panodakini özetle", "clip_read", "") }
         if (opt("opt_expense")) addChip("💸 Harcama", null) { showExpenseDialog() }
@@ -5253,12 +5255,13 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
                     val body = JSONObject().put("model", "llama-3.3-70b-versatile").put("messages", org.json.JSONArray()
                         .put(JSONObject().put("role", "system").put("content", "İstenen metni Türkçe ve kısa yaz. E-postaysa ilk satır 'Konu: ...' olsun. Bilmediğini uydurma. Yalnızca metni yaz."))
                         .put(JSONObject().put("role", "user").put("content", job)))
+                    val safe = Privacy.guard(this, "https://api.groq.com/openai/v1/chat/completions", body.toString())
                     val c = java.net.URL("https://api.groq.com/openai/v1/chat/completions").openConnection() as java.net.HttpURLConnection
                     c.requestMethod = "POST"
                     c.doOutput = true
                     c.setRequestProperty("Authorization", "Bearer $key")
                     c.setRequestProperty("Content-Type", "application/json")
-                    c.outputStream.use { it.write(body.toString().toByteArray()) }
+                    c.outputStream.use { it.write(safe.toByteArray()) }
                     text = JSONObject(c.inputStream.bufferedReader().readText()).getJSONArray("choices")
                         .getJSONObject(0).getJSONObject("message").getString("content").trim()
                 } catch (e: Exception) {

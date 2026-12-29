@@ -85,12 +85,13 @@ object FocusPark {
                     .put(JSONObject().put("type", "image_url").put("image_url", JSONObject().put("url", img)))
                 val body = JSONObject().put("model", "qwen/qwen3.8-27b")
                     .put("messages", JSONArray().put(JSONObject().put("role", "user").put("content", content)))
+                val safe = Privacy.guard(act, "https://api.groq.com/openai/v1/chat/completions", body.toString())
                 val c = java.net.URL("https://api.groq.com/openai/v1/chat/completions").openConnection() as java.net.HttpURLConnection
                 c.requestMethod = "POST"
                 c.doOutput = true
                 c.setRequestProperty("Authorization", "Bearer $key")
                 c.setRequestProperty("Content-Type", "application/json")
-                c.outputStream.use { it.write(body.toString().toByteArray()) }
+                c.outputStream.use { it.write(safe.toByteArray()) }
                 if (c.responseCode != 200) throw Exception("Görsel model hata verdi (${c.responseCode}).")
                 val text = JSONObject(c.inputStream.bufferedReader().readText()).getJSONArray("choices")
                     .getJSONObject(0).getJSONObject("message").getString("content")
