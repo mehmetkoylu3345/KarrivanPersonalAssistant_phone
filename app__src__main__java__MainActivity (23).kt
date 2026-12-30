@@ -2733,6 +2733,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
         navRow(s0, "🤖", "Görev yaptır", "görev ajan adım otomatik", { "Her adımı sen onaylarsın" }) { startActivity(Intent(this, AgentActivity::class.java)) }
         navRow(s0, "🔒", "Gizlilik", "gizlilik maskele günlük bulut", { if (Privacy.isOn(this)) "Gizlilik modu AÇIK" else "Gizlilik modu kapalı" }) { startActivity(Intent(this, PrivacyActivity::class.java)) }
 
+        navRow(s0, "🏫", "Okul kodu", "okul ders öğretmen müdür şifre", { "Okul modunun günlük kodu" }) { startActivity(Intent(this, OkulActivity::class.java)) }
+
         // ---- ses ve uyandırma
         val s1 = section("🎙️  SES VE UYANDIRMA")
         navRow(s1, "🔊", "Asistanın sesi ve konuşma", "ses hız ton okuma sesli cevap",
@@ -5054,8 +5056,8 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         }
         addChip("💡 Komutlar", null) { showExamples() }
         addChip("🧰 Araçlar", null) {
-            val names = arrayOf("📷 Fotoğraf / PDF", "✉️ SMS / Düzgün yaz", "🤖 Görev yaptır", "🔒 Gizlilik")
-            val screens = arrayOf(DocActivity::class.java, SmsActivity::class.java, AgentActivity::class.java, PrivacyActivity::class.java)
+            val names = arrayOf("📷 Fotoğraf / PDF", "✉️ SMS / Düzgün yaz", "🤖 Görev yaptır", "🔒 Gizlilik", "🏫 Okul kodu")
+            val screens = arrayOf(DocActivity::class.java, SmsActivity::class.java, AgentActivity::class.java, PrivacyActivity::class.java, OkulActivity::class.java)
             android.app.AlertDialog.Builder(this).setTitle("Araçlar")
                 .setItems(names) { _, i -> startActivity(Intent(this, screens[i])) }.show()
         }

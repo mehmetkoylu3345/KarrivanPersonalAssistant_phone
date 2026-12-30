@@ -49,6 +49,10 @@ Bu ekranlar ana ekranda **🧰 Araçlar** düğmesinin altında ve **⚙ → �
 
 Sesli tanıma ve resimlerin içeriği bu korumanın dışındadır.
 
+## Okul kodu (**🧰 Araçlar → 🏫 Okul kodu**)
+
+PC sürümündeki Okul modunun günlük kodunu gösterir. Bilgisayarın `okul modu kur` sırasında gösterdiği anahtarı bir kez gir. İnternet gerekmez; telefon ve bilgisayarın tarihi aynı olmalı. Telefonunu öğrencilere verme.
+
 ## İzinler
 
 Mikrofon, rehber, arama, takvim, konum, SMS okuma ve bildirim gibi izinler yalnızca ilgili özellikler için kullanılır. Bazı özellikler erişilebilirlik ya da bildirim erişimi de ister.
