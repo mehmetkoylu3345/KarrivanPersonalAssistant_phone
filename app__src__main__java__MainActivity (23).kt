@@ -2562,7 +2562,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             val wrap = LinearLayout(this)
             wrap.orientation = LinearLayout.VERTICAL
             val lp = LinearLayout.LayoutParams(mp, wc)
-            lp.topMargin = dp(16)
+            lp.topMargin = dp(10)
             wrap.layoutParams = lp
             val h = TextView(this)
             h.text = "$title   ▸"
@@ -2570,7 +2570,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
             h.letterSpacing = 0.04f
             h.typeface = Typeface.DEFAULT_BOLD
             h.setTextColor(cMut)
-            h.setPadding(dp(6), dp(8), dp(6), dp(8))
+            h.setPadding(dp(16), dp(16), dp(16), dp(16))
+            h.background = pillBg(cCard, cStroke, 16) // başlık kutusu
             val card = LinearLayout(this)
             card.orientation = LinearLayout.VERTICAL
             card.background = pillBg(cCard, cStroke, 16)
@@ -2581,7 +2582,9 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
                 h.text = title + if (open) "   ▾" else "   ▸"
             }
             wrap.addView(h)
-            wrap.addView(card)
+            val cardLp = LinearLayout.LayoutParams(mp, wc)
+            cardLp.topMargin = dp(6)
+            wrap.addView(card, cardLp)
             content.addView(wrap)
             val s = Sec(wrap, card, ArrayList())
             settingsSections.add(s)
