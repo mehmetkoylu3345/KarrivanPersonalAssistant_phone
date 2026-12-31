@@ -5260,12 +5260,12 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
         val q = if (forced == null && !textOnly) stripNick(q0) else q0
         if (q.isBlank() || busy) return
         // easter egg
-        if (forced == null && !textOnly && q.lowercase(java.util.Locale("tr", "TR")).trim(' ', '.', '!', '?') == "bana geliştiricini söyle") {
+        if (forced == null && !textOnly && Eggs.boss(q)) {
             log("Sen", q)
             startActivity(Intent(this, PatronActivity::class.java))
             return
         }
-        if (forced == null && !textOnly && q.lowercase(java.util.Locale("tr", "TR")).trim(' ', '.', '!', '?').removePrefix("senin ") == "arkadaşın yok mu") {
+        if (forced == null && !textOnly && Eggs.friend(q)) {
             log("Sen", q)
             startActivity(Intent(this, PetActivity::class.java))
             return
