@@ -19,6 +19,14 @@ import java.net.URL
 
 /** Easter egg: adını senin koyduğun çizgi arkadaş. */
 class PetActivity : Activity() {
+    private val style = mapOf(
+        "aslan" to Pair("gururlu ve koruyucu bir lider; tok ve özgüvenli konuşursun, ara sıra 'Grrr' dersin", "Grrr! Kral geldi."),
+        "tavşan" to Pair("heyecanlı ve meraklı; kısa, hızlı cümleler kurar, çok soru sorarsın", "Hop hop! Ne yapıyoruz, ne yapıyoruz?"),
+        "köpek" to Pair("sadık ve coşkulu; her şeye sevinir, ara sıra 'Hav!' dersin", "Hav! Seni çok bekledim!"),
+        "kedi" to Pair("nazlı ve hafif iğneleyici ama sevimli; ara sıra 'Miyav' dersin", "Miyav. Sonunda hatırladın beni."),
+        "hamam böceği" to Pair("her şeye dayanan, pratik ve kendisiyle dalga geçen bir esprili", "Terlik yok değil mi? Güzel."),
+        "goril" to Pair("sakin ve bilge; ağır ağır, kısa ve düşündürücü konuşursun", "Hmm. Hoş geldin. Otur, muz var."),
+    )
     private val art = linkedMapOf(
         "aslan" to """
     ,w8888w,
@@ -151,7 +159,7 @@ class PetActivity : Activity() {
         header.text = petName.ifEmpty { "Yeni arkadaş" }
         input.hint = if (petName.isEmpty()) "Bana bir ad ver" else "Mesaj yaz"
         chat.removeAllViews()
-        say(if (petName.isEmpty()) "Ben bir $kind! Adım ne olsun?" else "Ben $petName, seni gördüğüme sevindim!")
+        say(if (petName.isEmpty()) "Ben bir $kind! Adım ne olsun?" else "Ben $petName. ${style.getValue(kind).second}")
     }
 
     private fun say(s: String) {
@@ -195,7 +203,7 @@ class PetActivity : Activity() {
         val base = (p.getString("url", "") ?: "").trim().trimEnd('/').ifEmpty { "https://api.groq.com/openai/v1" }
         val model = (p.getString("model2", "") ?: "").ifEmpty { "openai/gpt-oss-120b" }
         val msgs = JSONArray().put(JSONObject().put("role", "system").put("content",
-            "Sen $who adlı sevimli bir $type karakterisin. Türkçe, kısa, neşeli ve her yaşa uygun konuş. Yapay zekâ olduğunu sorana dürüstçe söyle."))
+            "Sen $who adlı sevimli bir $type karakterisin. Kişiliğin: ${style.getValue(type).first}. Türkçe, kısa ve her yaşa uygun konuş. Yapay zekâ olduğunu sorana dürüstçe söyle."))
         history.takeLast(6).forEach { msgs.put(it) }
         val mine = JSONObject().put("role", "user").put("content", text)
         msgs.put(mine)
