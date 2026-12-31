@@ -27,7 +27,13 @@ class PatronActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
-        val view = Rain(this)
+        val line = listOf(
+            "Babacan patron: Evladım, yoruldun mu? Bir çay iç.",
+            "Ciddi patron: Toplantı beş dakikaya. Geç kalma.",
+            "Havalı patron: Ben kod yazmam, efsane yazarım.",
+            "Esprili patron: Zam mı? O komutu henüz öğrenmedim.",
+        ).random()
+        val view = Rain(this, line.substringAfter(": "), line.substringBefore(":"))
         view.setOnClickListener {
             Toast.makeText(this, "Patron konuştu, ben sustum.", Toast.LENGTH_SHORT).show()
             finish()
@@ -36,7 +42,7 @@ class PatronActivity : Activity() {
         tts = TextToSpeech(this) {
             if (it == TextToSpeech.SUCCESS) {
                 tts?.language = Locale("tr", "TR")
-                tts?.speak("Patrooon!", TextToSpeech.QUEUE_FLUSH, null, "p")
+                tts?.speak("Patrooon! " + line.substringAfter(": "), TextToSpeech.QUEUE_FLUSH, null, "p")
             }
         }
         handler.postDelayed({ finish() }, 60000)
@@ -48,7 +54,7 @@ class PatronActivity : Activity() {
         super.onDestroy()
     }
 
-    private class Rain(c: Context) : View(c) {
+    private class Rain(c: Context, private val words: String, private val mood: String) : View(c) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
         private var shift = 0f
         private val anim = ValueAnimator.ofFloat(0f, 1f).apply {
@@ -90,6 +96,12 @@ class PatronActivity : Activity() {
             paint.textSize = w / 26f
             canvas.drawText("KARRIVAN’IN GELİŞTİRİCİSİ", w / 2, h * 0.57f, paint)
             paint.letterSpacing = 0f
+            paint.color = Color.WHITE
+            paint.textSize = minOf(w / 24f, w / 24f * (w * 0.9f) / maxOf(paint.apply { textSize = w / 24f }.measureText(words), 1f))
+            canvas.drawText(words, w / 2, h * 0.68f, paint)
+            paint.color = Color.parseColor("#D4AF37")
+            paint.textSize = w / 30f
+            canvas.drawText("— $mood", w / 2, h * 0.73f, paint)
             paint.color = Color.GRAY
             canvas.drawText("Kapatmak için dokun", w / 2, h * 0.92f, paint)
         }
