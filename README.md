@@ -53,6 +53,10 @@ Sesli tanıma ve resimlerin içeriği bu korumanın dışındadır.
 
 PC sürümündeki Okul modunun günlük kodunu gösterir. Bilgisayarın `okul modu kur` sırasında gösterdiği anahtarı bir kez gir. İnternet gerekmez; telefon ve bilgisayarın tarihi aynı olmalı. Telefonunu öğrencilere verme.
 
+## 👥 Modlar
+
+Büyük yazı, görme desteği, esnaf, saha ustası, öğrenci, ofis ve aile modları. Listeler yalnızca telefonda tutulur; paylaşım sen **Paylaş** dersen olur. Fotoğraf okuma yapay zeka servisine gider ve yanlış okuyabilir; ilaç ve son kullanma tarihini ayrıca kontrol ettir.
+
 ## İzinler
 
 Mikrofon, rehber, arama, takvim, konum, SMS okuma ve bildirim gibi izinler yalnızca ilgili özellikler için kullanılır. Bazı özellikler erişilebilirlik ya da bildirim erişimi de ister.

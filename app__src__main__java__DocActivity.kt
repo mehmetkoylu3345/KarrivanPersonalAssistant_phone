@@ -39,6 +39,7 @@ class DocActivity : Activity() {
     private var camUri: Uri? = null
     private var note = ""
     private var busy = false
+    private var speaker: android.speech.tts.TextToSpeech? = null
     private lateinit var status: TextView
     private lateinit var answer: TextView
     private lateinit var question: EditText
@@ -67,6 +68,10 @@ class DocActivity : Activity() {
         question = EditText(this)
         question.hint = "Sorun (boşsa özetler)"
         root.addView(question)
+        question.setText(intent.getStringExtra("q") ?: "")
+        if (intent.getBooleanExtra("speak", false)) speaker = android.speech.tts.TextToSpeech(this) {
+            if (it == android.speech.tts.TextToSpeech.SUCCESS) speaker?.language = java.util.Locale("tr", "TR")
+        }
         button("➤ Sor") { ask() }
         answer = TextView(this)
         answer.textSize = 16f
@@ -84,6 +89,8 @@ class DocActivity : Activity() {
             intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM) else null
         (saved ?: shared)?.let { load(it) }
     }
+
+    override fun onDestroy() { speaker?.shutdown(); super.onDestroy() }
 
     override fun onSaveInstanceState(out: Bundle) {
         super.onSaveInstanceState(out)
@@ -219,7 +226,8 @@ class DocActivity : Activity() {
                     call(key, "Aynı belgenin bölümlerinden alınan cevapları tek cevapta birleştir. Soru: $q\n\n" +
                         replies.joinToString("\n\n---\n\n"), emptyList())
                 }
-                runOnUiThread { busy = false; status.text = "✅ Hazır." + note; answer.text = result }
+                runOnUiThread { busy = false; status.text = "✅ Hazır." + note; answer.text = result
+                    speaker?.speak(result.take(3500), android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "d") }
             } catch (e: Exception) {
                 runOnUiThread { busy = false; status.text = "⚠️ ${e.message}" }
             }

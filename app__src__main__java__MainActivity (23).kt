@@ -2738,6 +2738,8 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
         navRow(s0, "🏫", "Okul kodu", "okul ders öğretmen müdür şifre", { "Okul modunun günlük kodu" }) { startActivity(Intent(this, OkulActivity::class.java)) }
 
+        navRow(s0, "👥", "Modlar", "mod yaşlı görme esnaf usta öğrenci ofis aile", { "Sana uygun ekranı seç" }) { startActivity(Intent(this, ModeActivity::class.java)) }
+
         // ---- ses ve uyandırma
         val s1 = section("🎙️  SES VE UYANDIRMA")
         navRow(s1, "🔊", "Asistanın sesi ve konuşma", "ses hız ton okuma sesli cevap",
@@ -5058,6 +5060,7 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
             addChip("⭐ " + sc.first, { shortcutMenu(i) }) { runShortcut(sc.second) }
         }
         addChip("💡 Komutlar", null) { showExamples() }
+        addChip("👥 Modlar", null) { startActivity(Intent(this, ModeActivity::class.java)) }
         addChip("🧰 Araçlar", null) {
             val names = arrayOf("📷 Fotoğraf / PDF", "✉️ SMS / Düzgün yaz", "🤖 Görev yaptır", "🔒 Gizlilik", "🏫 Okul kodu")
             val screens = arrayOf(DocActivity::class.java, SmsActivity::class.java, AgentActivity::class.java, PrivacyActivity::class.java, OkulActivity::class.java)
