@@ -57,6 +57,10 @@ PC sürümündeki Okul modunun günlük kodunu gösterir. Bilgisayarın `okul mo
 
 Büyük yazı, görme desteği, esnaf, saha ustası, öğrenci, ofis ve aile modları. Listeler yalnızca telefonda tutulur; paylaşım sen **Paylaş** dersen olur. Fotoğraf okuma yapay zeka servisine gider ve yanlış okuyabilir; ilaç ve son kullanma tarihini ayrıca kontrol ettir.
 
+## 📞 PC'den arama
+
+**🧰 Araçlar → 📞 PC'den arama**. İki seçenek de kapalı gelir. *Dinle* açıkken bildirimden dokunup ararsın. *Kendiliğinden ara* açıkken rehberde tek eşleşen kişi ya da numara 5 saniye sonra aranır; bildirimden iptal edilebilir. Kısa ve ücretli numaralar kendiliğinden aranmaz. Eşleştirme kodunu kimseyle paylaşma.
+
 ## İzinler
 
 Mikrofon, rehber, arama, takvim, konum, SMS okuma ve bildirim gibi izinler yalnızca ilgili özellikler için kullanılır. Bazı özellikler erişilebilirlik ya da bildirim erişimi de ister.
