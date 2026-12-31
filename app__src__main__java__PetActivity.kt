@@ -3,8 +3,11 @@ package com.jarvis.app
 import android.app.Activity
 import android.content.Context
 import android.graphics.Typeface
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.view.Gravity
+import android.view.View
 import android.os.Bundle
-import android.widget.Button
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
@@ -60,7 +63,6 @@ class PetActivity : Activity() {
     )
     private val prefs by lazy { getSharedPreferences("pet", Context.MODE_PRIVATE) }
     private lateinit var picture: TextView
-    private lateinit var log: TextView
     private lateinit var input: EditText
     private var busy = false
     private val history = ArrayList<JSONObject>()
@@ -70,48 +72,102 @@ class PetActivity : Activity() {
     }
     private val petName get() = prefs.getString("name", "") ?: ""
 
+    private lateinit var chat: LinearLayout
+    private lateinit var header: TextView
+    private lateinit var scroll: ScrollView
+
+    private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
+
+    private fun card(color: String, radius: Int = 18) = GradientDrawable().apply {
+        setColor(Color.parseColor(color))
+        cornerRadius = dp(radius).toFloat()
+    }
+
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val root = LinearLayout(this)
         root.orientation = LinearLayout.VERTICAL
-        root.setPadding(32, 32, 32, 32)
+        root.setBackgroundColor(Color.parseColor("#0F1117"))
+        root.setPadding(dp(16), dp(12), dp(16), dp(12))
         root.fitsSystemWindows = true
-        picture = TextView(this)
-        picture.typeface = Typeface.MONOSPACE
-        picture.textSize = 18f
-        input = EditText(this)
-        log = TextView(this)
-        log.textSize = 17f
-        fun button(label: String, tap: () -> Unit) = Button(this).also {
+
+        val top = LinearLayout(this)
+        top.gravity = Gravity.CENTER_VERTICAL
+        header = TextView(this)
+        header.textSize = 22f
+        header.setTextColor(Color.WHITE)
+        header.setTypeface(null, Typeface.BOLD)
+        top.addView(header, LinearLayout.LayoutParams(0, -2, 1f))
+        fun pill(label: String, color: String, tap: () -> Unit) = TextView(this).also {
             it.text = label
-            it.isAllCaps = false
+            it.setTextColor(Color.WHITE)
+            it.textSize = 15f
+            it.background = card(color, 24)
+            it.setPadding(dp(16), dp(10), dp(16), dp(10))
             it.setOnClickListener { tap() }
         }
-        root.addView(picture)
-        root.addView(input)
-        root.addView(button("Gönder") { send() })
-        root.addView(button("Başka arkadaş") {
+        top.addView(pill("↻ Değiştir", "#2A2F3D") {
             if (!busy) {
                 prefs.edit().putString("kind", art.keys.filter { it != kind }.random()).remove("name").apply()
                 history.clear()
                 draw()
             }
         })
-        root.addView(log)
-        val scroll = ScrollView(this)
-        scroll.addView(root)
-        setContentView(scroll)
+        root.addView(top)
+
+        picture = TextView(this)
+        picture.typeface = Typeface.MONOSPACE
+        picture.textSize = 16f
+        picture.setTextColor(Color.parseColor("#8BE9C1"))
+        val frame = LinearLayout(this)
+        frame.gravity = Gravity.CENTER
+        frame.background = card("#181C26")
+        frame.setPadding(dp(12), dp(12), dp(12), dp(12))
+        frame.addView(picture)
+        root.addView(frame, LinearLayout.LayoutParams(-1, -2).apply { setMargins(0, dp(12), 0, dp(8)) })
+
+        chat = LinearLayout(this)
+        chat.orientation = LinearLayout.VERTICAL
+        scroll = ScrollView(this)
+        scroll.addView(chat)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val bar = LinearLayout(this)
+        bar.gravity = Gravity.CENTER_VERTICAL
+        input = EditText(this)
+        input.setTextColor(Color.WHITE)
+        input.setHintTextColor(Color.GRAY)
+        input.background = card("#181C26", 24)
+        input.setPadding(dp(16), dp(12), dp(16), dp(12))
+        bar.addView(input, LinearLayout.LayoutParams(0, -2, 1f).apply { marginEnd = dp(8) })
+        bar.addView(pill("➤", "#4F6BED") { send() })
+        root.addView(bar)
+        setContentView(root)
         draw()
     }
 
     private fun draw() {
         picture.text = art.getValue(kind).trim('\n')
-        title = petName.ifEmpty { "Yeni arkadaş" }
-        input.hint = if (petName.isEmpty()) "Bana bir ad ver" else "$petName ile konuş"
-        log.text = if (petName.isEmpty()) "Ben bir $kind! Adım ne olsun?" else "Ben $petName, seni gördüğüme sevindim!"
+        header.text = petName.ifEmpty { "Yeni arkadaş" }
+        input.hint = if (petName.isEmpty()) "Bana bir ad ver" else "Mesaj yaz"
+        chat.removeAllViews()
+        say(if (petName.isEmpty()) "Ben bir $kind! Adım ne olsun?" else "Ben $petName, seni gördüğüme sevindim!")
     }
 
-    private fun say(s: String) { log.text = "${log.text}\n\n$s" }
+    private fun say(s: String) {
+        val mine = s.startsWith("Sen: ")
+        val t = TextView(this)
+        t.text = if (mine) s.removePrefix("Sen: ") else s.removePrefix("$petName: ")
+        t.textSize = 16f
+        t.setTextColor(Color.WHITE)
+        t.background = card(if (mine) "#4F6BED" else "#232836")
+        t.setPadding(dp(14), dp(10), dp(14), dp(10))
+        val lp = LinearLayout.LayoutParams(-2, -2)
+        lp.gravity = if (mine) Gravity.END else Gravity.START
+        lp.setMargins(if (mine) dp(48) else 0, dp(4), if (mine) 0 else dp(48), dp(4))
+        chat.addView(t, lp)
+        scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+    }
 
     private fun send() {
         val text = input.text.toString().trim()

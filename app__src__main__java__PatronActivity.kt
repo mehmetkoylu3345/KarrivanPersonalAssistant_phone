@@ -6,6 +6,9 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.LinearGradient
+import android.graphics.Shader
+import android.graphics.Typeface
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -46,12 +49,10 @@ class PatronActivity : Activity() {
     }
 
     private class Rain(c: Context) : View(c) {
-        private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val colors = intArrayOf(Color.YELLOW, Color.CYAN, Color.MAGENTA, Color.GREEN, Color.WHITE)
-        private val words = arrayOf("PATRON 👑", "🎉 PATRON", "PATRON", "👑 PATRON 👑")
+        private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
         private var shift = 0f
         private val anim = ValueAnimator.ofFloat(0f, 1f).apply {
-            duration = 12000
+            duration = 14000
             repeatCount = ValueAnimator.INFINITE
             interpolator = LinearInterpolator()
             addUpdateListener { shift = it.animatedValue as Float; invalidate() }
@@ -61,16 +62,36 @@ class PatronActivity : Activity() {
         override fun onDetachedFromWindow() { anim.cancel(); super.onDetachedFromWindow() }
 
         override fun onDraw(canvas: Canvas) {
-            canvas.drawColor(Color.BLACK)
-            val step = height / 9f
-            paint.textSize = width / 9f
-            paint.isFakeBoldText = true
-            for (i in 0 until 20) {
-                // 20 satır yukarı akar; sayılar 20'nin katı olduğu için döngü atlamasız
-                val row = (i - shift * 20 + 20) % 20
-                paint.color = colors[i % colors.size]
-                canvas.drawText(words[i % words.size], (i * 7 % 5) * width / 12f, row * step, paint)
+            val w = width.toFloat()
+            val h = height.toFloat()
+            paint.shader = LinearGradient(0f, 0f, 0f, h, Color.parseColor("#14110A"), Color.BLACK, Shader.TileMode.CLAMP)
+            canvas.drawRect(0f, 0f, w, h, paint)
+            paint.shader = null
+            // arkada yavaşça yükselen altın parçacıklar
+            paint.color = Color.parseColor("#D4AF37")
+            for (i in 0 until 40) {
+                val y = h - ((shift + i * 0.137f) % 1f) * h
+                paint.alpha = 40 + i * 37 % 120
+                canvas.drawCircle((i * 61 % 100) / 100f * w, y, 3f + i % 5, paint)
             }
+            paint.alpha = 255
+            paint.textSize = w / 6f
+            canvas.drawText("👑", w / 2, h * 0.36f, paint)
+            paint.typeface = Typeface.create(Typeface.SERIF, Typeface.BOLD)
+            paint.letterSpacing = 0.12f
+            paint.textSize = w / 7f
+            paint.shader = LinearGradient(0f, h * 0.42f, 0f, h * 0.5f, Color.parseColor("#FFF1B8"), Color.parseColor("#B8860B"), Shader.TileMode.CLAMP)
+            canvas.drawText("PATRON", w / 2, h * 0.49f, paint)
+            paint.shader = null
+            paint.color = Color.parseColor("#D4AF37")
+            canvas.drawRect(w * 0.3f, h * 0.52f, w * 0.7f, h * 0.52f + 3, paint)
+            paint.typeface = Typeface.DEFAULT
+            paint.letterSpacing = 0.3f
+            paint.textSize = w / 26f
+            canvas.drawText("KARRIVAN’IN GELİŞTİRİCİSİ", w / 2, h * 0.57f, paint)
+            paint.letterSpacing = 0f
+            paint.color = Color.GRAY
+            canvas.drawText("Kapatmak için dokun", w / 2, h * 0.92f, paint)
         }
     }
 }
