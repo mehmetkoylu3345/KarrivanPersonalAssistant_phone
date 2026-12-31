@@ -5259,6 +5259,17 @@ Genel sorular, çeviri, hesaplama ve sohbet için action null olsun ve say alan�
     ) {
         val q = if (forced == null && !textOnly) stripNick(q0) else q0
         if (q.isBlank() || busy) return
+        // easter egg
+        if (forced == null && !textOnly && q.lowercase(java.util.Locale("tr", "TR")).trim(' ', '.', '!', '?') == "bana geliştiricini söyle") {
+            log("Sen", q)
+            startActivity(Intent(this, PatronActivity::class.java))
+            return
+        }
+        if (forced == null && !textOnly && q.lowercase(java.util.Locale("tr", "TR")).trim(' ', '.', '!', '?').removePrefix("senin ") == "arkadaşın yok mu") {
+            log("Sen", q)
+            startActivity(Intent(this, PetActivity::class.java))
+            return
+        }
         if (translateTag != null && forced == null && !textOnly) {
             translateAsk(q)
             return

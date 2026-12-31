@@ -61,6 +61,10 @@ Büyük yazı, görme desteği, esnaf, saha ustası, öğrenci, ofis ve aile mod
 
 **🧰 Araçlar → 📞 PC'den arama**. İki seçenek de kapalı gelir. *Dinle* açıkken bildirimden dokunup ararsın. *Kendiliğinden ara* açıkken rehberde tek eşleşen kişi ya da numara 5 saniye sonra aranır; bildirimden iptal edilebilir. Kısa ve ücretli numaralar kendiliğinden aranmaz. Eşleştirme kodunu kimseyle paylaşma.
 
+## Arkadaş
+
+“Senin arkadaşın yok mu” diye sor. Adını sen koyarsın. Sohbeti yapay zekâ servisine gider.
+
 ## İzinler
 
 Mikrofon, rehber, arama, takvim, konum, SMS okuma ve bildirim gibi izinler yalnızca ilgili özellikler için kullanılır. Bazı özellikler erişilebilirlik ya da bildirim erişimi de ister.

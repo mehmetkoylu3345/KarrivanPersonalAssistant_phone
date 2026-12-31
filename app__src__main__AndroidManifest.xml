@@ -108,6 +108,8 @@
         <activity android:name=".ModeActivity" android:label="Mod seç" android:exported="false"/>
         <activity android:name=".PcCallActivity" android:exported="false"/>
         <service android:name=".CallService" android:exported="false" android:foregroundServiceType="remoteMessaging"/>
+        <activity android:name=".PetActivity" android:exported="false" android:windowSoftInputMode="adjustResize"/>
+        <activity android:name=".PatronActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar"/>
         <receiver android:name=".AlarmReceiver" android:exported="false"/>
         <service
             android:name=".MemTileService"
