@@ -2740,7 +2740,7 @@ class MainActivity : Activity(), TextToSpeech.OnInitListener {
 
         navRow(s0, "👥", "Modlar", "mod yaşlı görme esnaf usta öğrenci ofis aile", { "Sana uygun ekranı seç" }) { startActivity(Intent(this, ModeActivity::class.java)) }
 
-        navRow(s0, "📞", "PC'den arama", "bilgisayar ara telefon", { "Bilgisayardan arama isteği" }) { startActivity(Intent(this, CallActivity::class.java)) }
+        navRow(s0, "📞", "PC'den arama", "bilgisayar ara telefon", { "Bilgisayardan arama isteği" }) { startActivity(Intent(this, PcCallActivity::class.java)) }
 
         // ---- ses ve uyandırma
         val s1 = section("🎙️  SES VE UYANDIRMA")

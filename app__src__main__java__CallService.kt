@@ -141,7 +141,7 @@ class CallService : Service() {
     }
 }
 
-class CallActivity : Activity() {
+class PcCallActivity : Activity() {
     override fun onCreate(b: Bundle?) {
         super.onCreate(b)
         val root = LinearLayout(this)

@@ -106,7 +106,7 @@
         <activity android:name=".PrivacyActivity" android:exported="false"/>
         <activity android:name=".OkulActivity" android:exported="false"/>
         <activity android:name=".ModeActivity" android:label="Mod seç" android:exported="false"/>
-        <activity android:name=".CallActivity" android:exported="false"/>
+        <activity android:name=".PcCallActivity" android:exported="false"/>
         <service android:name=".CallService" android:exported="false" android:foregroundServiceType="remoteMessaging"/>
         <receiver android:name=".AlarmReceiver" android:exported="false"/>
         <service
